@@ -21,8 +21,13 @@ export function Card({ id, selected, hint, onClick, small }: { id: string; selec
   if (c.joker) {
     return (
       <button type="button" className={cls + " joker"} onClick={onClick} disabled={!onClick} aria-label="comodín" aria-pressed={selected}>
-        <span className="rank">★</span>
-        <span className="sym">🃏</span>
+        <span className="rank">J</span>
+        <svg className="jester" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9 L7 15 L12 6 L17 15 L21 9 L19 19 H5 Z" fill="currentColor" />
+          <circle cx="3" cy="8" r="1.8" fill="currentColor" />
+          <circle cx="12" cy="5" r="1.8" fill="currentColor" />
+          <circle cx="21" cy="8" r="1.8" fill="currentColor" />
+        </svg>
         {hint && <span className="hint">{hint}</span>}
       </button>
     );

@@ -27,7 +27,9 @@ button:disabled { opacity: 0.45; }
 .card.small { width: 2.3rem; height: 3.3rem; border-radius: 6px; }
 .card.small .rank { font-size: 0.95rem; }
 .card.small .sym { font-size: 0.9rem; }
-.card.joker { color: #6a1b9a; }
+.card.joker { color: #6a1b9a; background: linear-gradient(160deg, #fffdf5 60%, #efe3f7); }
+.card .jester { width: 1.5rem; height: 1.5rem; }
+.card.small .jester { width: 1rem; height: 1rem; }
 .card.tap { cursor: pointer; }
 .card.sel { transform: translateY(-0.6rem); outline: 3px solid #f4c542; }
 .card.back { background: repeating-linear-gradient(45deg, #8b1e1e, #8b1e1e 6px, #a52a2a 6px, #a52a2a 12px); color: #fff; }
