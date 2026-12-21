@@ -1,0 +1,16 @@
+{
+  "id": "chinchon",
+  "name": "Chinchón",
+  "version": "0.1.0",
+  "hostApi": "1",
+  "players": { "min": 2, "max": 6 },
+  "logic": "logic.js",
+  "client": "client/index.html",
+  "description": "El clásico de cartas con baraja española: ligá tus cartas y cortá con pocos puntos. Con 5 o 6 jugadores se usan dos mazos.",
+  "authors": ["calli97"],
+  "options": [
+    { "id": "limite", "label": "Se elimina al llegar a", "type": "int", "default": 100, "min": 30, "max": 500 },
+    { "id": "corte", "label": "Máximo de puntos sueltos para cortar", "type": "int", "default": 5, "min": 0, "max": 15 },
+    { "id": "comodines", "label": "Con 2 comodines", "type": "bool", "default": true }
+  ]
+}

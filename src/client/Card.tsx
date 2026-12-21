@@ -1,0 +1,46 @@
+import { card } from "@boardgames/logic";
+
+const SUIT: Record<string, { sym: string; color: string; name: string }> = {
+  o: { sym: "🪙", color: "#b8860b", name: "oros" },
+  c: { sym: "🍷", color: "#c0392b", name: "copas" },
+  e: { sym: "🗡️", color: "#1f5fbf", name: "espadas" },
+  b: { sym: "🪵", color: "#2e7d32", name: "bastos" },
+};
+
+const RANK: Record<number, string> = { 1: "1", 10: "10", 11: "11", 12: "12" };
+
+export function cardLabel(id: string): string {
+  const c = card(id);
+  if (c.joker) return "comodín";
+  return `${c.rank} de ${SUIT[c.suit]!.name}`;
+}
+
+export function Card({ id, selected, hint, onClick, small }: { id: string; selected?: boolean; hint?: string; onClick?: () => void; small?: boolean }) {
+  const c = card(id);
+  const cls = "card" + (selected ? " sel" : "") + (small ? " small" : "") + (onClick ? " tap" : "");
+  if (c.joker) {
+    return (
+      <button type="button" className={cls + " joker"} onClick={onClick} disabled={!onClick} aria-label="comodín" aria-pressed={selected}>
+        <span className="rank">★</span>
+        <span className="sym">🃏</span>
+        {hint && <span className="hint">{hint}</span>}
+      </button>
+    );
+  }
+  const s = SUIT[c.suit]!;
+  return (
+    <button type="button" className={cls} style={{ color: s.color }} onClick={onClick} disabled={!onClick} aria-label={cardLabel(id)} aria-pressed={selected}>
+      <span className="rank">{RANK[c.rank] ?? c.rank}</span>
+      <span className="sym">{s.sym}</span>
+      {hint && <span className="hint">{hint}</span>}
+    </button>
+  );
+}
+
+export function CardBack({ label }: { label?: string }) {
+  return (
+    <div className="card back" aria-hidden>
+      {label && <span className="count">{label}</span>}
+    </div>
+  );
+}
