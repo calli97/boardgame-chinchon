@@ -1,9 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { card, sortCards } from "@boardgames/logic";
-import { useGame } from "@boardgames/react";
+import { useAnimatedGame } from "@boardgames/react";
+import { LazyMotion, domAnimation } from "motion/react";
 import type { Move, View } from "../logic/game.ts";
 import { bestArrangement } from "../logic/melds.ts";
 import { Card, CardBack, cardLabel } from "./Card.tsx";
+import { CardMove } from "./CardMove.tsx";
+import { planEffect, type Effect } from "./effects.ts";
 
 type SortMode = "palo" | "numero" | "libre";
 
@@ -16,7 +19,7 @@ function byNumber(ids: string[]): string[] {
 }
 
 export function App() {
-  const g = useGame<View, Move>();
+  const g = useAnimatedGame<View, Move, Effect>(planEffect);
   const [sel, setSel] = useState<string | null>(null);
   const [mode, setMode] = useState<SortMode>("palo");
   const v = g.view;
@@ -34,6 +37,12 @@ export function App() {
   const name = g.nameOf;
   const myTurn = g.myTurn && v.phase === "jugando";
   const cut = sel && v.cutOptions ? v.cutOptions[sel] : undefined;
+  const anim = g.animation;
+  const fx = anim?.effect;
+  // Mientras viaja, la carta levantada ya no está en su pila (ni la tirada en la mano).
+  const pileTop = fx?.type === "levantar" ? anim!.next.pileTop : v.pileTop;
+  const stock = fx?.type === "levantar" ? anim!.next.stock : v.stock;
+  const thrown = fx?.type === "tirar" && fx.player === g.me ? fx.card : null;
   const send = async (m: Move) => {
     const r = await g.sendMove(m);
     if (r.ok && (m.type === "tirar" || m.type === "cortar")) setSel(null);
@@ -51,10 +60,11 @@ export function App() {
   };
 
   return (
+    <LazyMotion features={domAnimation} strict>
     <main>
       <header className="scores">
         {v.order.map((p) => (
-          <div key={p} className={"score" + (v.turn === p && v.phase === "jugando" ? " turn" : "") + (v.out[p] !== null ? " out" : "")}>
+          <div key={p} data-spot={`seat:${p}`} className={"score" + (v.turn === p && v.phase === "jugando" ? " turn" : "") + (v.out[p] !== null ? " out" : "")}>
             <span className="who">{name(p)}{p === g.me ? " (vos)" : ""}</span>
             <b>{v.scores[p]}</b>
             <span className="small muted">{v.out[p] !== null ? "eliminado" : v.phase === "jugando" ? `${v.counts[p]} cartas` : ""}</span>
@@ -66,11 +76,11 @@ export function App() {
       {v.phase === "jugando" && (
         <section className="table">
           <div className="pile">
-            <CardBack label={String(v.stock)} />
+            <div data-spot="mazo"><CardBack label={String(stock)} /></div>
             <button disabled={!myTurn || v.drawn || g.busy} onClick={() => send({ type: "robar", from: "mazo" })}>Levantar del mazo</button>
           </div>
           <div className="pile">
-            {v.pileTop ? <Card id={v.pileTop} /> : <div className="card empty" />}
+            <div data-spot="pozo">{pileTop ? <Card id={pileTop} /> : <div className="card empty" />}</div>
             <button disabled={!myTurn || v.drawn || !v.pileTop || g.busy} onClick={() => send({ type: "robar", from: "pozo" })}>Levantar del pozo</button>
           </div>
         </section>
@@ -84,9 +94,9 @@ export function App() {
 
       {g.me && v.phase === "jugando" && v.out[g.me] === null && (
         <section className="hand-area">
-          <div className="hand">
+          <div className="hand" data-spot="hand">
             {shown.map((id) => (
-              <Card key={id} id={id} selected={sel === id} onClick={() => setSel(sel === id ? null : id)}
+              <Card key={id} id={id} spot={`card:${id}`} away={thrown === id} selected={sel === id} onClick={() => setSel(sel === id ? null : id)}
                 hint={v.cutOptions && v.cutOptions[id] !== undefined && v.cutOptions[id]! <= v.config.cutMax ? "corta" : id === v.fromPile ? "pozo" : undefined} />
             ))}
           </div>
@@ -151,6 +161,8 @@ export function App() {
         <summary>Jugadas</summary>
         <ol>{v.log.map((l, i) => <li key={i}>{l.replace(/\bp\d\b/g, (p) => name(p))}</li>)}</ol>
       </details>
+      {anim && fx && <CardMove key={anim.id} effect={fx} mine={fx.player === g.me} seat={v.order.indexOf(fx.player)} onEnd={anim.done} />}
     </main>
+    </LazyMotion>
   );
 }

@@ -1,7 +1,7 @@
 :root { font-family: system-ui, -apple-system, sans-serif; color-scheme: light; }
 * { box-sizing: border-box; }
 body { margin: 0; background: #1e5e3f; color: #fff; min-height: 100vh; }
-main { max-width: 40rem; margin: 0 auto; padding: 0.6rem; display: flex; flex-direction: column; gap: 0.6rem; }
+main { position: relative; max-width: 40rem; margin: 0 auto; padding: 0.6rem; display: flex; flex-direction: column; gap: 0.6rem; }
 .pad { padding: 1rem; }
 .muted { opacity: 0.75; }
 .small { font-size: 0.82rem; }
@@ -52,3 +52,11 @@ button:disabled { opacity: 0.45; }
 .meld.loose { background: #ff000033; }
 .log { font-size: 0.8rem; opacity: 0.85; }
 .log ol { margin: 0.3rem 0; padding-left: 1.2rem; }
+.card.away { visibility: hidden; }
+.fx { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.fx-at { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.fx-at > * { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); }
+.fx-at > .hand-art { width: 6rem; height: 15rem; transform: translate(-50%, -20%); }
+.fx-flip { width: 3.4rem; height: 4.9rem; }
+.fx-flip > * { position: absolute; inset: 0; }
+.fx-cut { background: #f4c542; color: #222; font-weight: 800; font-size: 1.3rem; padding: 0.2rem 0.7rem; border-radius: 10px; box-shadow: 0 3px 8px #0006; white-space: nowrap; }

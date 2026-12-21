@@ -40,6 +40,13 @@ de arriba del pozo y cuántas quedan en el mazo. Las manos se muestran recién e
 el resumen de la ronda. Los tests lo chequean con `checkNoLeaks` en partidas al
 azar de 2 a 6 jugadores.
 
+## Animaciones
+
+Al levantar, tirar o cortar se ve la mano que lleva la carta. De lo que otro
+levanta del mazo solo se ve el dorso. Qué se anima sale de comparar dos vistas
+en `src/client/effects.ts`; los dibujos están en `CardMove.tsx` y `Hand.tsx`.
+Con "reducir movimiento" en el sistema no se anima.
+
 ## Desarrollo
 
 ```bash
