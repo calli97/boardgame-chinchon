@@ -15,12 +15,13 @@ export function cardLabel(id: string): string {
   return `${c.rank} de ${SUIT[c.suit]!.name}`;
 }
 
-export function Card({ id, selected, hint, onClick, small, spot, away }: { id: string; selected?: boolean; hint?: string; onClick?: () => void; small?: boolean; /** Marca para ubicarla en las animaciones. */ spot?: string; /** Deja el hueco vacío. */ away?: boolean }) {
+export function Card({ id, selected, hint, onClick, small, spot, away, held, shift }: { id: string; selected?: boolean; hint?: string; onClick?: () => void; small?: boolean; /** Marca para ubicarla en las animaciones. */ spot?: string; /** Deja el hueco vacío. */ away?: boolean; /** La están arrastrando. */ held?: boolean; /** Corrida de su lugar, en píxeles. */ shift?: { x: number; y: number } }) {
   const c = card(id);
-  const cls = "card" + (selected ? " sel" : "") + (small ? " small" : "") + (onClick ? " tap" : "") + (away ? " away" : "");
+  const cls = "card" + (selected ? " sel" : "") + (small ? " small" : "") + (onClick ? " tap" : "") + (away ? " away" : "") + (held ? " held" : "");
+  const translate = shift && `${shift.x}px ${shift.y}px`;
   if (c.joker) {
     return (
-      <button type="button" data-spot={spot} className={cls + " joker"} onClick={onClick} disabled={!onClick} aria-label="comodín" aria-pressed={selected}>
+      <button type="button" data-spot={spot} className={cls + " joker"} style={{ translate }} onClick={onClick} disabled={!onClick} aria-label="comodín" aria-pressed={selected}>
         <span className="rank">J</span>
         <svg className="jester" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M3 9 L7 15 L12 6 L17 15 L21 9 L19 19 H5 Z" fill="currentColor" />
@@ -34,7 +35,7 @@ export function Card({ id, selected, hint, onClick, small, spot, away }: { id: s
   }
   const s = SUIT[c.suit]!;
   return (
-    <button type="button" data-spot={spot} className={cls} style={{ color: s.color }} onClick={onClick} disabled={!onClick} aria-label={cardLabel(id)} aria-pressed={selected}>
+    <button type="button" data-spot={spot} className={cls} style={{ color: s.color, translate }} onClick={onClick} disabled={!onClick} aria-label={cardLabel(id)} aria-pressed={selected}>
       <span className="rank">{RANK[c.rank] ?? c.rank}</span>
       <span className="sym">{s.sym}</span>
       {hint && <span className="hint">{hint}</span>}

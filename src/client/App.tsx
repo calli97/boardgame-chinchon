@@ -9,6 +9,7 @@ import { CardMove } from "./CardMove.tsx";
 import { useDrawn } from "./drawing.ts";
 import { planEffect, type Effect } from "./effects.ts";
 import { MotionButton } from "./MotionButton.tsx";
+import { SortableHand } from "./SortableHand.tsx";
 
 type SortMode = "palo" | "numero" | "libre";
 
@@ -96,12 +97,12 @@ export function App() {
 
       {g.me && v.phase === "jugando" && v.out[g.me] === null && (
         <section className="hand-area">
-          <div className="hand" data-spot="hand">
-            {shown.map((id) => (
-              <Card key={id} id={id} spot={`card:${id}`} away={thrown === id} selected={sel === id} onClick={() => setSel(sel === id ? null : id)}
+          <SortableHand ids={shown} onOrder={(ids) => { setMode("libre"); setManual(ids); }}>
+            {(id, drag) => (
+              <Card key={id} {...drag} id={id} spot={`card:${id}`} away={thrown === id} selected={sel === id} onClick={() => setSel(sel === id ? null : id)}
                 hint={v.cutOptions && v.cutOptions[id] !== undefined && v.cutOptions[id]! <= v.config.cutMax ? "corta" : id === v.fromPile ? "pozo" : undefined} />
-            ))}
-          </div>
+            )}
+          </SortableHand>
           <div className="row">
             <span className="small muted">Ordenar:</span>
             {(["palo", "numero"] as const).map((m) => (

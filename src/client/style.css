@@ -39,6 +39,11 @@ button:disabled { opacity: 0.45; }
 .card .hint { position: absolute; bottom: -0.55rem; font-size: 0.6rem; background: #f4c542; color: #222; border-radius: 6px; padding: 0 0.25rem; }
 .hand-area { background: #0002; border-radius: 12px; padding: 0.8rem 0.4rem 0.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
 .hand { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem; padding-top: 0.6rem; }
+/* Sin touch-action, el dedo movería la página en vez de la carta. */
+.hand .card { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.hand.sorting .card { cursor: grabbing; }
+.hand.sorting.smooth .card:not(.held) { transition: translate 0.15s ease-out; }
+.hand .card.held { z-index: 2; scale: 1.08; box-shadow: 0 8px 16px #0007; }
 .row { display: flex; gap: 0.4rem; align-items: center; justify-content: center; flex-wrap: wrap; }
 .actions button { flex: 1; min-width: 8rem; }
 .actions .cut { background: #fff; }

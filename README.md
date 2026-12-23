@@ -40,6 +40,13 @@ de arriba del pozo y cuántas quedan en el mazo. Las manos se muestran recién e
 el resumen de la ronda. Los tests lo chequean con `checkNoLeaks` en partidas al
 azar de 2 a 6 jugadores.
 
+## Ordenar la mano
+
+Se arrastran las cartas con el dedo o el mouse, también fuera del turno. El
+orden propio se mantiene y las cartas nuevas van al final; "por palo" y "por
+número" vuelven a ordenarlas solas. Un toque sin mover elige la carta para tirar
+o cortar. Está en `SortableHand.tsx`. Es solo de la pantalla: no viaja al host.
+
 ## Animaciones
 
 Al levantar, tirar o cortar se ve la mano que lleva la carta. De lo que otro
