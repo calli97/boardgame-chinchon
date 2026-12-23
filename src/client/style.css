@@ -60,3 +60,4 @@ button:disabled { opacity: 0.45; }
 .fx-flip { width: 3.4rem; height: 4.9rem; }
 .fx-flip > * { position: absolute; inset: 0; }
 .fx-cut { background: #f4c542; color: #222; font-weight: 800; font-size: 1.3rem; padding: 0.2rem 0.7rem; border-radius: 10px; box-shadow: 0 3px 8px #0006; white-space: nowrap; }
+.motion { align-self: center; display: inline-flex; align-items: center; gap: 0.4rem; background: #0000001a; color: inherit; font-size: 0.85rem; min-height: 2.2rem; padding: 0.2rem 0.9rem; }

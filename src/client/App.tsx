@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { card, sortCards } from "@boardgames/logic";
-import { useAnimatedGame } from "@boardgames/react";
 import { LazyMotion, domAnimation } from "motion/react";
 import type { Move, View } from "../logic/game.ts";
 import { bestArrangement } from "../logic/melds.ts";
+import { useAnimated } from "./animated.ts";
 import { Card, CardBack, cardLabel } from "./Card.tsx";
 import { CardMove } from "./CardMove.tsx";
+import { useDrawn } from "./drawing.ts";
 import { planEffect, type Effect } from "./effects.ts";
+import { MotionButton } from "./MotionButton.tsx";
 
 type SortMode = "palo" | "numero" | "libre";
 
@@ -19,7 +21,7 @@ function byNumber(ids: string[]): string[] {
 }
 
 export function App() {
-  const g = useAnimatedGame<View, Move, Effect>(planEffect);
+  const g = useDrawn(useAnimated<View, Move, Effect>(planEffect));
   const [sel, setSel] = useState<string | null>(null);
   const [mode, setMode] = useState<SortMode>("palo");
   const v = g.view;
@@ -162,6 +164,7 @@ export function App() {
         <ol>{v.log.map((l, i) => <li key={i}>{l.replace(/\bp\d\b/g, (p) => name(p))}</li>)}</ol>
       </details>
       {anim && fx && <CardMove key={anim.id} effect={fx} mine={fx.player === g.me} seat={v.order.indexOf(fx.player)} onEnd={anim.done} />}
+      <MotionButton />
     </main>
     </LazyMotion>
   );

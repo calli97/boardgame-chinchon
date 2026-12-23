@@ -45,7 +45,13 @@ azar de 2 a 6 jugadores.
 Al levantar, tirar o cortar se ve la mano que lleva la carta. De lo que otro
 levanta del mazo solo se ve el dorso. Qué se anima sale de comparar dos vistas
 en `src/client/effects.ts`; los dibujos están en `CardMove.tsx` y `Hand.tsx`.
-Con "reducir movimiento" en el sistema no se anima.
+El botón "Animar" las
+apaga. Se anima aunque el sistema pida "reducir movimiento", porque un escritorio
+remoto lo pide solo (`animated.ts`).
+
+Cada animación empieza cuando el navegador está dibujando la ventana
+(`drawing.ts`). Si otra ventana la tapa, espera y se ve al volver. Si la partida
+avanzó más de tres jugadas mientras tanto, va directo a las últimas.
 
 ## Desarrollo
 
